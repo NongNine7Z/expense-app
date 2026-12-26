@@ -22,5 +22,3 @@ def list_expenses():
     db.close()
     return rows
 
-add_expense("ข้าวผัด", 50)
-print(list_expenses())

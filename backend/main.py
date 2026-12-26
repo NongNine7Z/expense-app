@@ -1,14 +1,16 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
+import database
 
 app = FastAPI()
 
-expenses = [{'name':'ข้าวผัด','amount':50},{'name':'กาแฟ','amount':45}]
-
 @app.get("/expenses")
 def list_expenses():
-    return expenses
+    result = []
+    for id, name, amount in database.list_expenses():
+        result.append({"id": id, "name": name, "amount": amount})
+    return result
 
 @app.get("/")
 def home():
@@ -20,5 +22,5 @@ class NewExpense(BaseModel):
 
 @app.post("/expenses")
 def add_expense(expense: NewExpense):
-    expenses.append({"name": expense.name, "amount": expense.amount})
+    database.add_expense(expense.name, expense.amount)
     return {"message": "added"}
