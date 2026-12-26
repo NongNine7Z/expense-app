@@ -6,6 +6,7 @@
 <button id="add">เพิ่ม</button>
 
 <ul id="list"></ul>
+<p id="total"></p>
 
 <script>
 async function showExpenses() {
@@ -20,6 +21,11 @@ async function showExpenses() {
     li.append(button);
     document.getElementById("list").append(li);
   }
+  let total = 0;
+  for (const item of expenses) {
+    total += total + item.amount;
+  }
+  document.getElementById("total").textContent = `รวม: ${total} บาท`;
 }
 showExpenses();
 
