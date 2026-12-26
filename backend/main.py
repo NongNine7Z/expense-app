@@ -29,3 +29,8 @@ def add_expense(expense: NewExpense):
 def delete_expense(id: int):
     database.delete_expense(id)
     return {"message": "deleted"}
+
+@app.put("/expenses/{id}")
+def update_expense(id: int, expense: NewExpense):
+    database.update_expense(id, expense.name, expense.amount)
+    return {"message": "updated"}

@@ -27,3 +27,9 @@ def delete_expense(id):
     db.execute("DELETE FROM expenses WHERE id = ?", (id,))
     db.commit()
     db.close()
+
+def update_expense(id, name, amount):
+    db = sqlite3.connect("expenses.db")
+    db.execute("UPDATE expenses SET name = ?, amount = ? WHERE id = ?", (name, amount, id))
+    db.commit()
+    db.close()
