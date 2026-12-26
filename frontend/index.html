@@ -36,6 +36,7 @@ showExpenses();
 async function addExpense() {
   const name = document.getElementById("name").value;
   const amount = document.getElementById("amount").value;
+  if (!name || !amount) return;
     await fetch("/expenses", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
