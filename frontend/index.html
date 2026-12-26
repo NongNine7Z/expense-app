@@ -18,4 +18,16 @@ async function showExpenses() {
   }
 }
 showExpenses();
+
+async function addExpense() {
+  const name = document.getElementById("name").value;
+  const amount = document.getElementById("amount").value;
+    await fetch("/expenses", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name, amount: Number(amount) })
+  });
+  location.reload();
+}
+document.getElementById("add").onclick = addExpense;
 </script>
