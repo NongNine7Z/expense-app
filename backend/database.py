@@ -22,3 +22,8 @@ def list_expenses():
     db.close()
     return rows
 
+def delete_expense(id):
+    db = sqlite3.connect("expenses.db")
+    db.execute("DELETE FROM expenses WHERE id = ?", (id,))
+    db.commit()
+    db.close()

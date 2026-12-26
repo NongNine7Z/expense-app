@@ -24,3 +24,8 @@ class NewExpense(BaseModel):
 def add_expense(expense: NewExpense):
     database.add_expense(expense.name, expense.amount)
     return {"message": "added"}
+
+@app.delete("/expenses/{id}")
+def delete_expense(id: int):
+    database.delete_expense(id)
+    return {"message": "deleted"}
