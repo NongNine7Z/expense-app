@@ -6,3 +6,16 @@
 <button id="add">เพิ่ม</button>
 
 <ul id="list"></ul>
+
+<script>
+async function showExpenses() {
+  const response = await fetch("/expenses");
+  const expenses = await response.json();
+  for (const item of expenses) {
+    const li = document.createElement("li");
+    li.textContent = `${item.name}: ${item.amount} บาท`;
+    document.getElementById("list").append(li);
+  }
+}
+showExpenses();
+</script>
