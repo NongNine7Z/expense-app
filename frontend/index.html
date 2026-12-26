@@ -14,6 +14,10 @@ async function showExpenses() {
   for (const item of expenses) {
     const li = document.createElement("li");
     li.textContent = `${item.name}: ${item.amount} บาท`;
+    const button = document.createElement("button");
+    button.textContent = "ลบ";
+    button.onclick = () => deleteExpense(item.id);
+    li.append(button);
     document.getElementById("list").append(li);
   }
 }
@@ -30,4 +34,9 @@ async function addExpense() {
   location.reload();
 }
 document.getElementById("add").onclick = addExpense;
+
+async function deleteExpense(id) {
+  await fetch(`/expenses/${id}`, { method: "DELETE" });
+  location.reload();
+}
 </script>
