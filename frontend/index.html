@@ -23,7 +23,7 @@ async function showExpenses() {
   }
   let total = 0;
   for (const item of expenses) {
-    total += total + item.amount;
+    total = total + item.amount;
   }
   document.getElementById("total").textContent = `รวม: ${total} บาท`;
 }
